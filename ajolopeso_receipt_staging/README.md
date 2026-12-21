@@ -6,6 +6,8 @@ Módulo de preparación para importar el CSV generado por [el exportador](../../
 
 ## Instalación y uso
 
+Para una demostración inmediata, importa `examples/receipt-review-synthetic.csv` en una base de ensayo. Sus dos filas son datos sintéticos y no representan transferencias reales. Repite la importación para comprobar que los identificadores externos conservan las mismas filas. Activa `base_import` si el menú de importación no está disponible.
+
 1. Copia la carpeta `ajolopeso_receipt_staging` a una ruta de complementos de Odoo 18 incluida en `addons_path`.
 2. En una base de ensayo, actualiza la lista de aplicaciones e instala **Ajolopeso EVM Receipt Review**. El acceso al modelo y al menú se limita al grupo de administración de ajustes.
 3. Genera el CSV con el [exportador de recibos](https://github.com/Rocket-Harbor-420/Ajolopeso/blob/main/products/evm-receipt-verifier/ODOO-STAGING.md) y revisa el código de salida. En **Ajolopeso → EVM receipt review**, abre el menú de acciones y selecciona la importación de registros de Odoo. Selecciona el archivo UTF-8. Si el asistente no detecta los campos, mapea las columnas según la tabla.
@@ -34,3 +36,5 @@ Con Odoo 18 y PostgreSQL en una base desechable, instala `base_import` y `ajolop
 ## English
 
 This Odoo 18 add-on stages receipt CSV files for administrative review. Add its parent directory to `addons_path`, install the app in a test database, and import the exporter’s UTF-8 CSV from **Ajolopeso → EVM receipt review**. Map the columns as shown above and run the import test first. External IDs support repeat imports. The database enforces uniqueness on chain ID and transaction hash. Only settings administrators have access. The add-on does not query a chain, post accounting entries or fulfill orders. Verify finality and accounting treatment separately. Test with `base_import` and the add-on installed using the command flags above.
+
+For a quick demonstration, import `examples/receipt-review-synthetic.csv` in a test database. The two rows are synthetic and do not represent real transfers. Import again to confirm that the external IDs preserve the same records. Enable `base_import` if the import menu is unavailable.

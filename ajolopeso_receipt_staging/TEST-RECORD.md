@@ -1,5 +1,13 @@
 # Registro de validación / Validation record
 
+## Distribución independiente · 21 de diciembre de 2026
+
+Se instalaron `base_import` y el complemento de esta distribución en una base PostgreSQL aislada con Odoo 18 Community. Las **5 pruebas terminaron sin fallos ni errores**, incluida la importación y reimportación del CSV sintético incluido. Se usó la misma copia parcial de Odoo descrita abajo, con ajustes exclusivos del laboratorio. No se consultó una cadena ni se movieron fondos.
+
+The standalone distribution was installed with `base_import` in an isolated PostgreSQL database using Odoo 18 Community. **All 5 tests passed**, including import and reimport of the bundled synthetic CSV. The lab used the same partial Odoo checkout and test-only adjustments described below. No chain was queried and no funds were moved.
+
+## Validación anterior del módulo / Earlier module validation
+
 21 de diciembre de 2026 · Responsable operativo José Roberto de la Vega Arvizu
 
 En un laboratorio local aislado se instaló el módulo con Odoo 18 Community, PostgreSQL 17.12 y Python 3.12. Se ejercitó `base_import.execute_import` con CSV UTF-8 y datos sintéticos. El resultado final fue **4 pruebas, 0 fallos y 0 errores**. Se comprobaron importación y repetición por ID externo, importación de prueba sin escritura, rechazo de datos inválidos, rechazo de duplicado con otro ID externo y normalización e identidad inmutable. El rechazo de duplicado genera un mensaje SQL esperado durante la prueba.

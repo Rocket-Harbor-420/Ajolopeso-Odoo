@@ -1,5 +1,6 @@
 import csv
 import io
+from pathlib import Path
 
 from odoo.exceptions import ValidationError
 from odoo.tests import tagged
@@ -43,6 +44,21 @@ class TestReceiptImport(TransactionCase):
         self.assertFalse([m for m in repeated['messages'] if m['type'] == 'error'], repeated)
         self.assertEqual(repeated['ids'], result['ids'])
         self.assertEqual(self.receipts.search_count([]), 1)
+
+    def test_bundled_synthetic_example(self):
+        path = Path(__file__).resolve().parents[1] / 'examples' / 'receipt-review-synthetic.csv'
+        with path.open(encoding='utf-8', newline='') as sample:
+            reader = csv.reader(sample)
+            self.assertEqual(next(reader), self.headers)
+            rows = list(reader)
+        self.assertEqual(len(rows), 2)
+        result = self.import_rows(rows)
+        self.assertFalse([m for m in result['messages'] if m['type'] == 'error'], result)
+        self.assertEqual(len(result['ids']), 2)
+        repeated = self.import_rows(rows)
+        self.assertFalse([m for m in repeated['messages'] if m['type'] == 'error'], repeated)
+        self.assertEqual(repeated['ids'], result['ids'])
+        self.assertEqual(self.receipts.search_count([]), 2)
 
     def test_dry_run_and_invalid_data(self):
         result = self.import_rows([self.row], dryrun=True)

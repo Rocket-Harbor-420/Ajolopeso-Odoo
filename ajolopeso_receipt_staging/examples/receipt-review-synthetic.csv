@@ -1,0 +1,3 @@
+External ID,Order reference,Chain ID,Transaction hash,Asset type,Token contract,Recipient,Amount in asset units,Receipt block,Confirmations
+__import__.ajolo_demo_001,DEMO-001,8453,0xabababababababababababababababababababababababababababababababab,token,0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd,0xefefefefefefefefefefefefefefefefefefefef,25.50,12345678,12
+__import__.ajolo_demo_002,DEMO-002,8453,0x1212121212121212121212121212121212121212121212121212121212121212,token,0xcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd,0xefefefefefefefefefefefefefefefefefefefef,10.000001,12345679,12
