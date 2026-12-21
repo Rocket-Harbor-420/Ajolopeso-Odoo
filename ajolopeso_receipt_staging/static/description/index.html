@@ -1,0 +1,17 @@
+<div class="container">
+  <h2>EVM Receipt Review for Odoo 18</h2>
+  <p>Stage receipt CSV rows for an administrator to review alongside order references.</p>
+  <h3>What it does</h3>
+  <ul>
+    <li>Imports UTF-8 receipt CSV files using Odoo's standard import workflow.</li>
+    <li>Validates addresses, transaction hashes, amounts and confirmation counts.</li>
+    <li>Prevents duplicate chain ID and transaction hash combinations.</li>
+    <li>Preserves decimal amounts as text and supports repeat imports with the same external ID.</li>
+    <li>Limits access to settings administrators.</li>
+  </ul>
+  <h3>Getting started</h3>
+  <p>Install the add-on in an Odoo 18 test database. Generate a compatible CSV separately, then use the import action under Ajolopeso → EVM receipt review. Test the import before writing records.</p>
+  <h3>Scope</h3>
+  <p>The add-on does not query a blockchain, verify the origin of a CSV, post accounting entries or fulfill orders. Review the evidence and accounting treatment separately. Use a test database before production.</p>
+  <p>Support: <a href="mailto:harboristhelaw@outlook.com">harboristhelaw@outlook.com</a></p>
+</div>
